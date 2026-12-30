@@ -27,10 +27,38 @@ AMD GPUs.
 
 ## Using n4s
 
-Add the source tree to your project and link to the `n4s::n4s` target:
+Install n4s to a prefix:
+
+```sh
+cmake -S . -B build -DN4S_ENABLE_TESTS=OFF -DCMAKE_INSTALL_PREFIX=/path/to/prefix
+cmake --install build
+```
+
+Then discover it in a downstream project:
+
+```cmake
+find_package(n4s 0.1 CONFIG REQUIRED)
+target_link_libraries(my_app PRIVATE n4s::n4s)
+```
+
+Set `CMAKE_PREFIX_PATH` to the installation prefix if it is not already in
+CMake's search path. The installed package is relocatable.
+
+Alternatively, add the source tree to your project:
 
 ```cmake
 add_subdirectory(path/to/n4s)
+target_link_libraries(my_app PRIVATE n4s::n4s)
+```
+
+Or fetch the source using CMake:
+
+```cmake
+include(FetchContent)
+FetchContent_Declare(n4s
+    GIT_REPOSITORY https://github.com/arminms/n4s.git
+    GIT_TAG <commit-or-tag>)
+FetchContent_MakeAvailable(n4s)
 target_link_libraries(my_app PRIVATE n4s::n4s)
 ```
 

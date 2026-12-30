@@ -25,6 +25,15 @@ target_compile_options(n4s_tests PRIVATE ${n4s_warnings})
 
 catch_discover_tests(n4s_tests)
 
+add_test(NAME n4s_package
+    COMMAND ${CMAKE_COMMAND}
+        "-DN4S_SOURCE_DIR=${PROJECT_SOURCE_DIR}"
+        "-DN4S_TEST_BINARY_DIR=${CMAKE_CURRENT_BINARY_DIR}"
+        "-DN4S_CXX_COMPILER=${CMAKE_CXX_COMPILER}"
+        "-DN4S_CTEST_COMMAND=${CMAKE_CTEST_COMMAND}"
+        "-DN4S_VERSION=${PROJECT_VERSION}"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/package_test.cmake")
+
 # The transforms again, through their SIMD and OpenMP paths where available
 include(CheckCXXCompilerFlag)
 if(NOT CMAKE_CROSSCOMPILING)
