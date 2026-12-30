@@ -2,6 +2,7 @@
 #include <n4s/gpu/coordinate_view.hpp>
 // must be harmless without a GPU compiler
 #include <n4s/gpu/device_coordinate_container.hpp>
+#include <n4s/gpu/transform.hpp>
 
 #include <catch2/catch_test_macros.hpp>
 

@@ -84,6 +84,20 @@ struct device_coordinate_container
         stride_ = host.lane_stride();
     }
 
+    // Sizes the buffer for a kernel to fill, leaving its contents unspecified.
+    // stride must be at least size. The buffer is reallocated only if it is
+    // too small.
+    void resize_for_overwrite(size_type size, size_type stride)
+    {   size_ = 0; // stays empty if the allocation throws
+        if (size == 0)
+            return;
+
+        if (Dim * stride > alloc_elems_)
+            reallocate(Dim * stride);
+        size_   = size;
+        stride_ = stride;
+    }
+
     // Resizes host to size() and copies the device data into it
     template <size_type InlineCap, size_type LaneAlign>
     void download

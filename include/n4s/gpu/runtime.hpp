@@ -30,10 +30,13 @@
     #define N4S_GPU_ENABLED 0
 #endif
 
-// Qualifiers for functions callable from both host and device code
+// Whether the compiler can build kernels, and the qualifiers for functions
+// callable from both host and device code
 #if defined(__CUDACC__) || defined(__HIPCC__) || defined(__HIP__)
+    #define N4S_GPU_COMPILER 1
     #define N4S_HOST_DEVICE __host__ __device__
 #else
+    #define N4S_GPU_COMPILER 0
     #define N4S_HOST_DEVICE
 #endif
 
